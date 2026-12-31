@@ -1,0 +1,6 @@
+*.md
+*.sql
+*.toml
+worker.js
+functions/
+.gitignore
