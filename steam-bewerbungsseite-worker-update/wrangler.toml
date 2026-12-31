@@ -1,0 +1,13 @@
+name = "steam-bewerbung"
+main = "worker.js"
+compatibility_date = "2026-12-31"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "steam-applications"
+database_id = "2d2666b5-bccd-44df-8e01-b8e001475582"
