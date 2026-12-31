@@ -18,7 +18,7 @@ async function api(request, env) {
   if(request.method==="POST") {
     try { await ensureTokens(env); const x=await request.json(); for(const k of ["name","firstName","genres","why","accessToken"]) if(typeof x[k]!=="string"||!x[k].trim()) return json({error:`Feld fehlt: ${k}`},400); if(x.name.length>80||x.firstName.length>80||x.genres.length>250||x.why.length>1600) return json({error:"Eingabe zu lang."},400);
       const tokenHash=await hashToken(x.accessToken); const usedAt=new Date().toISOString(); const claim=await env.DB.prepare("UPDATE invite_tokens SET used_at=?,used_by=? WHERE token_hash=? AND used_at IS NULL AND revoked_at IS NULL").bind(usedAt,x.firstName.trim(),tokenHash).run(); if(!claim.meta||claim.meta.changes!==1) return json({error:"Dieser Token ist ungültig oder wurde bereits verwendet."},403);
-      const id=crypto.randomUUID(), created=usedAt, profile=JSON.stringify({firstName:x.firstName.trim(),discord:(x.discord||"").trim(),steamProfile:(x.steamProfile||"").trim()});
+      const id=crypto.randomUUID(), created=usedAt, profile=JSON.stringify({firstName:x.firstName.trim(),discord:(x.discord||"").trim(),steamProfile:(x.steamProfile||"").trim(),gameCount:(x.gameCount||"").trim(),ownedGames:(x.ownedGames||"").trim()});
       await env.DB.prepare("INSERT INTO applications (id,name,profile,genres,library,frequency,teamplay,scenario,contribute,why,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)").bind(id,x.name.trim(),profile,x.genres.trim(),JSON.stringify({questions:x.questions||[],answers:x.answers||{}}),x.frequency||"",x.teamplay||"", "", "", x.why.trim(),created).run(); return json({ok:true,id},201);
     } catch { return json({error:"Speichern fehlgeschlagen. Bitte Admins um Hilfe."},500); }
   }
