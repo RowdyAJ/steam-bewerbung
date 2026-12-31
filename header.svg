@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">Gamefamily Aufnahmeprüfung</title>
+  <desc id="desc">Abstrakter dunkler Gaming-Banner mit blau-violettem Licht und Controller-Symbol.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10131a"/><stop offset=".55" stop-color="#17263a"/><stop offset="1" stop-color="#241b39"/></linearGradient>
+    <radialGradient id="glowA" cx=".18" cy=".1" r=".75"><stop offset="0" stop-color="#2375ce" stop-opacity=".48"/><stop offset="1" stop-color="#2375ce" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowB" cx=".9" cy=".85" r=".65"><stop offset="0" stop-color="#7957d5" stop-opacity=".4"/><stop offset="1" stop-color="#7957d5" stop-opacity="0"/></radialGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8bc7ff"/><stop offset="1" stop-color="#b5a2ff"/></linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="24" fill="url(#bg)"/><rect width="1200" height="320" rx="24" fill="url(#glowA)"/><rect width="1200" height="320" rx="24" fill="url(#glowB)"/>
+  <g opacity=".18" fill="none" stroke="#9abce5"><path d="M0 245C160 195 235 280 390 225S650 190 790 235s255 15 410-45"/><path d="M0 268C160 218 235 303 390 248S650 213 790 258s255 15 410-45"/></g>
+  <g transform="translate(925 68)" fill="none" stroke="url(#stroke)" stroke-width="5" opacity=".92"><path d="M49 75c7-21 25-33 47-33h72c22 0 40 12 47 33l20 61c7 21-4 40-22 40-12 0-23-8-34-21l-18-20H103l-18 20c-11 13-22 21-34 21-18 0-29-19-22-40z"/><path d="M91 87v42M70 108h42" stroke-linecap="round"/><circle cx="177" cy="98" r="6" fill="#b5a2ff" stroke="none"/><circle cx="196" cy="118" r="6" fill="#8bc7ff" stroke="none"/></g>
+  <text x="72" y="112" fill="#8bc7ff" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="4">GAMING-GRUPPE · AUFNAHME</text>
+  <text x="68" y="190" fill="#f1f5fb" font-family="Arial,sans-serif" font-size="52" font-weight="700" letter-spacing="-1">Gemeinsam spielen.</text>
+  <text x="72" y="232" fill="#c0ccdc" font-family="Arial,sans-serif" font-size="21">Eine faire Prüfung für eure Gamefamily.</text>
+  <rect x="72" y="264" width="112" height="4" rx="2" fill="#77b7ff"/>
+</svg>

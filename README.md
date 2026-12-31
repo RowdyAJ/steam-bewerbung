@@ -1,32 +1,65 @@
-# Steam-Bewerbungsseite – Deployment und Nutzung
+<div align="center">
+  <img src="header.svg" alt="Gamefamily Aufnahmeprüfung" width="100%">
 
-## Was enthalten ist
-- `index.html`: Bewerbungsformular und Admin-Oberfläche
-- `functions/api/applications.js`: Backend-API zum Speichern, Anzeigen, Bewerten und Löschen
-- `schema.sql`: D1-Datenbanktabellen
-- `wrangler.toml`: Cloudflare Pages/D1-Bindung
+  <h1>Gamefamily · Aufnahmeprüfung</h1>
+  <p><strong>Eine faire, persönliche und übersichtliche Aufnahme für eure Gaming-Runde.</strong></p>
 
-## Lokal ansehen
-Einfach `index.html` öffnen: Das Layout ist sichtbar. Zum Absenden und Admin-Zugriff braucht die Seite aber das Backend und eine D1-Datenbank; nur die HTML-Datei allein speichert nichts.
+  <p><a href="https://steam-bewerbung.gamefamily.workers.dev/"><strong>Live-Demo öffnen</strong></a> · <a href="#funktionen">Funktionen</a> · <a href="#technik">Technik</a></p>
 
-## Kostenlos online stellen (Cloudflare)
-1. Cloudflare-Konto erstellen/anmelden und ein privates GitHub-Repository für dieses Projekt anlegen.
-2. Projektdateien ins Repository laden. Keine echten Bewerbungen oder Geheimnisse committen.
-3. Cloudflare Dashboard → Workers & Pages → Create → Pages → mit Git verbinden. Framework preset: None; Build command leer; output directory `.`. Alternativ per Wrangler Pages deployen.
-4. In der Cloudflare-Konsole D1-Datenbank `steam-applications` anlegen. `schema.sql` im D1 SQL-Editor ausführen.
-5. Die D1-ID aus Cloudflare in `wrangler.toml` bei `database_id` eintragen. Im Pages-Projekt unter Settings → Functions → D1 database bindings `DB` auf die erstellte Datenbank binden.
-6. Unter Settings → Variables and Secrets ein zufälliges, langes `ADMIN_TOKEN` als **Secret** anlegen. Nicht in HTML, GitHub oder Chat eintragen. Ohne dieses Secret ist der Adminzugriff geschlossen.
-7. Neu deployen. Die öffentliche URL endet typischerweise auf `pages.dev`. Bewerbung absenden, danach Admin-Bereich mit dem Secret testen. Vor dem Teilen Testbewerbungen löschen.
+  <p>
+    <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white">
+    <img alt="D1 Database" src="https://img.shields.io/badge/Database-D1-2563EB">
+    <img alt="HTML und CSS" src="https://img.shields.io/badge/UI-HTML%20%2F%20CSS-E34F26?logo=html5&logoColor=white">
+    <img alt="JavaScript" src="https://img.shields.io/badge/Logic-JavaScript-F7DF1E?logo=javascript&logoColor=111">
+  </p>
+</div>
 
-## Was kostenlos ist und Grenzen
-Cloudflare Pages bietet einen Gratis-Tarif mit Limits; Pages Functions zählen gegen Workers-Quoten. Prüft die aktuellen Limits vor dem Start: https://developers.cloudflare.com/pages/platform/limits/ und https://developers.cloudflare.com/pages/functions/
+---
 
-## Sicherheits- und Datenschutz-Hinweise
-- Diese Demo hat einen gemeinsamen Admin-Schlüssel, keinen individuellen Admin-Login. Teilt ihn nur mit den zuständigen Admins und rotiert ihn, falls er bekannt wird.
-- Das Secret wird serverseitig geprüft; Bewerbungen können öffentlich abgesendet werden. Vor echtem Betrieb ergänzen: Missbrauchsschutz/Rate-Limit, Datenlöschfrist, Datenschutzhinweis und sichere Admin-Konten.
-- Keine sensiblen Daten abfragen. Die Adminansicht enthält private Bewerbungsantworten.
-- Verwende nur HTTPS (Pages stellt die Seite über HTTPS bereit). Beschränkt GitHub-Repository und Cloudflare-Zugriff auf eure Admins.
-- Für kleine Gruppen ist das als Beispiel gut zum Ausprobieren; keine Sicherheitsprüfung oder Rechtsberatung.
+## Worum geht’s?
 
-## Datenexport
-Aktuell zeigt die Adminseite Antworten direkt an und erlaubt Bewertung/Löschen. Für einen CSV-Export kann die API später ergänzt werden.
+Gamefamily ist eine kleine Web-App für Gaming-Gruppen, die Bewerbungen strukturiert sammeln und gemeinsam auswerten möchten. Bewerber beantworten Fragen zu Spielinteressen, Spielweise und Motivation. Die Admins sehen die Antworten gesammelt an einem Ort.
+
+Die Bewerbungsseite ist öffentlich erreichbar. Antworten bleiben im geschützten Adminbereich.
+
+## Funktionen
+
+- **Einladung per Einmal-Token:** Admins erstellen Codes; jeder Code kann genau einmal für eine Bewerbung verwendet werden.
+- **Regeln vor dem Start:** Bewerber können die kompakte Regelübersicht lesen und bestätigen.
+- **Zufällige Prüfung:** Pro Bewerbung erscheinen 12 Fragen aus einem Pool mit 51 Varianten. Drei wichtige Themen sind immer dabei; die übrigen Fragen wechseln.
+- **Persönliche Angaben:** Vorname und Steam-Name sind erforderlich. Discord, Profil-Link und eigene Spiele sind optional.
+- **Admin-Auswertung:** Antworten ansehen, Bewerbungen bewerten, Einladungstokens verwalten und eine Interessen-Grafik vergleichen.
+- **Freitext ohne Mindestlänge:** Konkrete Antworten helfen bei der Einschätzung; es gibt keine Zeichen- oder Satzzeichenpflicht.
+
+## Ablauf
+
+`Einladungscode → Regeln lesen → zufällige Prüfung → Admins vergleichen Antworten → gemeinsame Entscheidung`
+
+## Technik
+
+| Bereich | Umsetzung |
+| --- | --- |
+| Oberfläche | HTML, CSS und JavaScript |
+| Backend | Cloudflare Worker |
+| Datenbank | Cloudflare D1 (SQLite) |
+| Konfiguration | Wrangler TOML |
+
+## Projektdateien
+
+- `index.html` – öffentliche Bewerbung und Admin-Oberfläche
+- `worker.js` – API, Tokenprüfung und geschützte Admin-Funktionen
+- `wrangler.toml` – Worker-, Asset- und D1-Konfiguration
+- `schema.sql` – Datenbankschema für Bewerbungen
+- `.assetsignore` – hält Projektdateien aus den öffentlichen Assets heraus
+
+## Für eigene Gruppen
+
+Wer das Projekt selbst deployt, braucht ein eigenes Cloudflare-Konto, eine eigene D1-Datenbank und ein eigenes verschlüsseltes `ADMIN_TOKEN`-Secret. Die Datenbank-ID in `wrangler.toml` muss zur eigenen D1-Datenbank passen. Bewerbungsdaten und Admin-Tokens werden nicht im Repository gespeichert.
+
+## Lizenz
+
+Noch keine Lizenz festgelegt. Öffentlich sichtbar zu sein bedeutet nicht automatisch, dass andere das Projekt frei weiterverwenden dürfen.
+
+---
+
+<div align="center"><sub>Mit Sorgfalt für eine entspannte und faire Gaming-Runde gebaut.</sub></div>
