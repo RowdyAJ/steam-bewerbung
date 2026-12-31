@@ -5,4 +5,4 @@ pages_build_output_dir = "."
 [[d1_databases]]
 binding = "DB"
 database_name = "steam-applications"
-database_id = 2d2666b5-bccd-44df-8e01-b8e001475582
+database_id = "2d2666b5-bccd-44df-8e01-b8e001475582"
